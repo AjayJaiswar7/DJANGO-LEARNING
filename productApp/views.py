@@ -1,4 +1,7 @@
 from django.shortcuts import render
+from .models import Employee
+from .forms import UserRegistrationForm
+from . import forms
 
 # Create your views here.
 
@@ -39,3 +42,24 @@ def shoesProduct(request):
 
 def homePage(reuquest):
     return render(reuquest, 'index.html')
+
+
+
+def empdbrendering(request):
+    emptable = Employee.objects.all()
+    emp_tem = {'employee':emptable}
+    return render(request, 'dbtemplates.html', emp_tem)
+
+
+
+
+def userRegistrsatiomForm(request):
+    form = forms.UserRegistrationForm()
+    if request.method == 'POST':
+        form = forms.UserRegistrationForm(request.POST)
+        if form.is_valid():
+            print('Form is Valid')
+            print('First Name', form.cleaned_data['firstName'])
+    return render(request,'userForm.html', {'form': form})
+         
+    

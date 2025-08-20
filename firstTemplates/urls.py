@@ -24,6 +24,10 @@ urlpatterns = [
     path('toyproduct/', views.toyProduct),
     path('shoesproduct/', views.shoesProduct),
     path('', views.homePage),
+    path('dbtem/', views.empdbrendering),
+    path('userregister/', views.userRegistrsatiomForm),
+    
+    
     
 ]
 
